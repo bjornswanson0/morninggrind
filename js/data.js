@@ -351,21 +351,107 @@ const OPENERS = [
   { verse:'"The last three or four reps is what makes the muscle grow. This area of pain divides a champion from someone who is not."', ref:'Arnold Schwarzenegger',
     why:'The first eight reps are the entry fee — growth lives only in the ones you don’t want to do. It’s true past the gym too: the last hour of study, the follow-up call, the edit after “good enough.” Everything worth having sits on the far side of “I’d rather stop.”',
     song:'Welcome to the Jungle', artist:'Guns N’ Roses' },
+  { verse:'"Get busy living, or get busy dying."', ref:'The Shawshank Redemption',
+    why:'Andy says it after two decades in a cell — his way of insisting there’s no neutral gear. Every day you’re either moving toward the life you want or drifting from it, and the morning is where you pick. Choose living, then do one thing that proves it.',
+    song:'Feeling Good', artist:'Nina Simone' },
+  { verse:'"It ain’t about how hard you hit. It’s about how hard you can get hit and keep moving forward."', ref:'Rocky Balboa',
+    why:'Rocky’s whole philosophy in one line — winning was never about being untouchable, it’s about absorbing the blow and taking the next step anyway. The setback, the bad rep, the rough week will land. What counts is that you keep walking through it.',
+    song:'Gonna Fly Now', artist:'Bill Conti' },
+  { verse:'"Why do we fall, sir? So that we can learn to pick ourselves up."', ref:'Batman Begins',
+    why:'Alfred says it to a Bruce Wayne who’s ready to quit — the falling isn’t the failure, it’s the lesson. The whole value of a missed lift or a hard day is in the getting-back-up. Fall today, then practice the rise.',
+    song:'It’s My Life', artist:'Bon Jovi' },
+  { verse:'"Do. Or do not. There is no try."', ref:'Yoda, The Empire Strikes Back',
+    why:'Yoda’s point is that “trying” is often a pre-built excuse — a soft exit you reach for before you’ve fully committed. Decide you’re doing the session, the hard thing, the reps, and the word “try” disappears. Commitment changes the whole posture.',
+    song:'Star Wars (Main Title)', artist:'John Williams' },
+  { verse:'"What we do in life echoes in eternity."', ref:'Maximus, Gladiator',
+    why:'Maximus rallies his men by reminding them the moment is bigger than the moment. The unseen work — today’s effort, today’s standard — doesn’t vanish; it compounds into who you become. Train like it echoes, because it does.',
+    song:'Now We Are Free', artist:'Hans Zimmer & Lisa Gerrard' },
+  { verse:'"Every man dies. Not every man really lives."', ref:'William Wallace, Braveheart',
+    why:'Wallace’s challenge is that mere survival isn’t the goal — a fully-spent life is. Playing it safe and playing it small both end in the same place. So take the harder set, the bolder swing, the real effort; that’s what “really lives” looks like.',
+    song:'Warriors', artist:'Imagine Dragons' },
+  { verse:'"I must not fear. Fear is the mind-killer."', ref:'Frank Herbert, Dune',
+    why:'The litany treats fear as something to face and let pass through you, not obey. Fear will show up before the heavy set, the leap, the hard conversation — that’s normal. Name it, let it move through, and act while it’s still leaving.',
+    song:'Enter Sandman', artist:'Metallica' },
+  { verse:'"Discipline equals freedom."', ref:'Jocko Willink',
+    why:'The SEAL commander’s paradox: the more you lock down the small daily disciplines, the freer you become. The early alarm, the planned meal, the done workout buy you options later that a chaotic day never can. Constraint now is what buys freedom then.',
+    song:'Believer', artist:'Imagine Dragons' },
+  { verse:'"Success is not final, failure is not fatal: it is the courage to continue that counts."', ref:'Winston Churchill',
+    why:'Churchill led through years where every win could be undone and every loss survived — so he anchored on the one constant: showing up again. Don’t over-read today’s result in either direction; the thread that matters is that you keep going. Continue is the whole game.',
+    song:'The Show Must Go On', artist:'Queen' },
+  { verse:'"If you’re going through hell, keep going."', ref:'Winston Churchill',
+    why:'The worst place to stop is the middle of the fire — pausing there just lets it burn longer. If today is the hard part of a hard stretch, the move is forward, not frozen. Momentum is the exit.',
+    song:'Through the Fire and Flames', artist:'DragonForce' },
+  { verse:'"In the midst of chaos, there is also opportunity."', ref:'Sun Tzu',
+    why:'The ancient strategist saw that disorder isn’t only a threat — it’s where the opening hides. A disrupted plan, a missed session, a rough week can become the moment you adapt and get sharper. Look for the door the chaos just opened.',
+    song:'Uprising', artist:'Muse' },
+  { verse:'"The harder the conflict, the greater the triumph."', ref:'George Washington',
+    why:'Washington lost more battles than he won and still understood the math — easy victories mean little, hard-won ones define you. The difficulty in front of you isn’t a reason to shrink; it’s the size of the reward. Welcome the resistance.',
+    song:'We Are the Champions', artist:'Queen' },
+  { verse:'"The only easy day was yesterday."', ref:'U.S. Navy SEALs',
+    why:'The SEAL motto is a warning against coasting on what you already survived — today asks for its own effort. Yesterday’s win doesn’t log today’s reps. Show up ready to earn it again.',
+    song:'Feel Invincible', artist:'Skillet' },
+  { verse:'"I’ve failed over and over and over again in my life. And that is why I succeed."', ref:'Michael Jordan',
+    why:'The greatest scorer in the game led with his misses — not to be humble, but because the failures were the raw material of the success. Every airball and lost game was a rep in learning. Miss, adjust, take the next shot.',
+    song:'Sirius', artist:'The Alan Parsons Project' },
+  { verse:'"You miss 100% of the shots you don’t take."', ref:'Wayne Gretzky',
+    why:'The Great One’s reminder that the guaranteed failure is the attempt you skip. The unsent message, the untried weight, the unasked question all resolve the same way — nothing. Take the shot; a miss at least teaches.',
+    song:'Shoot to Thrill', artist:'AC/DC' },
+  { verse:'"Everybody has a plan until they get punched in the mouth."', ref:'Mike Tyson',
+    why:'Tyson’s blunt truth about reality versus theory — the perfect plan meets the first hard hit and you find out who you actually are. The goal isn’t a flawless plan; it’s the ability to adjust once it breaks. Build the habit of responding, not just planning.',
+    song:'Can’t Be Touched', artist:'Roy Jones Jr.' },
+  { verse:'"It’s hard to beat a person who never gives up."', ref:'Babe Ruth',
+    why:'The home-run king also led the league in strikeouts — and it never stopped him from stepping back in. Persistence is an edge almost no one can out-work. Just keep coming back and you become the hard person to beat.',
+    song:'Centuries', artist:'Fall Out Boy' },
+  { verse:'"It always seems impossible until it’s done."', ref:'Nelson Mandela',
+    why:'Mandela spent 27 years in prison and then led a nation — from inside, freedom looked impossible; from the far side, inevitable. The gap between “can’t” and “done” is just the work nobody sees yet. Start the impossible thing; that’s how it becomes done.',
+    song:'Redemption Song', artist:'Bob Marley' },
+  { verse:'"A champion is defined not by their wins but by how they can recover when they fall."', ref:'Serena Williams',
+    why:'The most dominant player of her era measured herself by the comebacks, not the trophies. Anyone looks strong when they’re ahead; the character shows in the response to being down. Lose a set today and answer it — that’s the championship trait.',
+    song:'Fight Song', artist:'Rachel Platten' },
+  { verse:'"Whether you think you can, or you think you can’t — you’re right."', ref:'Henry Ford',
+    why:'Ford’s point is that belief quietly sets the ceiling before you ever start. Decide it’s impossible and you’ll stop looking for the way; decide it’s possible and you’ll keep hunting. Pick the belief that keeps you moving.',
+    song:'Unstoppable', artist:'Sia' },
+  { verse:'"He who has a why to live can bear almost any how."', ref:'Friedrich Nietzsche',
+    why:'Nietzsche’s insight is that a strong enough reason makes almost any difficulty survivable. When the how gets brutal — the grind, the pain, the long season — the fix is usually to reconnect with the why. Anchor the reason and the hard part gets carryable.',
+    song:'My Way', artist:'Frank Sinatra' },
+  { verse:'"Whatever you are, be a good one."', ref:'Abraham Lincoln',
+    why:'Lincoln’s standard cuts across every role — the title matters less than the quality you bring to it. Whether it’s a workout, a shift, or a small task, do it fully. Excellence is available in whatever’s in front of you.',
+    song:'A Change Is Gonna Come', artist:'Sam Cooke' },
+  { verse:'"The way to get started is to quit talking and begin doing."', ref:'Walt Disney',
+    why:'Disney built an empire on the same move — stop planning it perfectly and take the first real action. Talk and prep can quietly become procrastination in a nicer outfit. The clock starts when you start.',
+    song:'Get Up Offa That Thing', artist:'James Brown' },
+  { verse:'"We are what we repeatedly do. Excellence, then, is not an act, but a habit."', ref:'Will Durant, on Aristotle',
+    why:'The line distills Aristotle: greatness isn’t a single heroic moment, it’s the boring thing done again and again. One good session doesn’t make you fit; the hundredth does. Aim at the habit and the excellence takes care of itself.',
+    song:'Harder, Better, Faster, Stronger', artist:'Daft Punk' },
+  { verse:'"The cave you fear to enter holds the treasure you seek."', ref:'Joseph Campbell',
+    why:'Campbell studied every hero myth and found the same shape — the thing you’re avoiding is exactly where the growth is buried. The lift you dread, the conversation you’re dodging, the weakness you won’t train: that’s the cave. Walk in on purpose.',
+    song:'The Phoenix', artist:'Fall Out Boy' },
+  { verse:'"It ain’t over till it’s over."', ref:'Yogi Berra',
+    why:'Berra’s famous line is a refusal to concede early — games, sets, and seasons turn late all the time. Down a few reps or behind on the day isn’t the final score. Keep playing; the ending isn’t written yet.',
+    song:'Don’t Stop Believin’', artist:'Journey' },
+  { verse:'"I fear not the man who has practiced 10,000 kicks once, but the man who has practiced one kick 10,000 times."', ref:'Bruce Lee',
+    why:'Lee’s respect went to depth, not variety — mastery comes from the same fundamental repeated past boredom. Chasing novelty feels productive; grooving one movement thousands of times is what actually builds skill. Pick the basics and repeat them relentlessly.',
+    song:'Ten Thousand Fists', artist:'Disturbed' },
+  { verse:'"It does not matter how slowly you go as long as you do not stop."', ref:'Confucius',
+    why:'Confucius removes speed from the equation and leaves the only thing that matters — not stopping. A slow rep, a light day, a small step all still count as forward. Protect the streak over the pace.',
+    song:'Ain’t No Stoppin’ Us Now', artist:'McFadden & Whitehead' },
 ];
 const spotifySearch = (o) => 'https://open.spotify.com/search/' + encodeURIComponent(o.song + ' ' + o.artist);
 function dayOfYear(d){ const s=new Date(d.getFullYear(),0,0); return Math.floor((d-s)/864e5); }
-// No-repeat rotation: today's pick is remembered (stable across re-renders), and the
-// last ~20 shown are excluded, so a quote can't come back for at least 20 days.
+// No-repeat rotation: today's pick is remembered (stable across re-renders), and
+// the most recent ~2/3 of the pool is excluded, so a quote can't come back for
+// roughly that many days (grows automatically as more quotes are added).
 function openerFor(d){
   const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   let hist=[]; try{ hist=JSON.parse(localStorage.getItem('mg_opener_hist')||'[]'); }catch{}
   const hit=hist.find(h=>h.date===k);
   if(hit && OPENERS[hit.idx]) return OPENERS[hit.idx];
-  const recent=new Set(hist.slice(-Math.min(OPENERS.length-1,20)).map(h=>h.idx));
+  const window=Math.min(OPENERS.length-1, Math.floor(OPENERS.length*2/3));
+  const recent=new Set(hist.slice(-window).map(h=>h.idx));
   let seed=0; for(let i=0;i<k.length;i++) seed=(seed*31+k.charCodeAt(i))>>>0;
   const fresh=OPENERS.map((_,i)=>i).filter(i=>!recent.has(i));
   const idx=fresh.length?fresh[seed%fresh.length]:seed%OPENERS.length;
-  hist.push({date:k, idx}); while(hist.length>60) hist.shift();
+  hist.push({date:k, idx}); while(hist.length>Math.max(120, OPENERS.length*2)) hist.shift();
   try{ localStorage.setItem('mg_opener_hist', JSON.stringify(hist)); }catch{}
   return OPENERS[idx];
 }
