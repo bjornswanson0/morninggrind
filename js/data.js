@@ -73,13 +73,13 @@ const SPLIT = {
 // Swap pools — "mystery box" of similar movements. {name, load}; sets/reps/rpe inherit from the slot.
 const A = (name, load) => ({ name, load: String(load) });
 const ALTS = {
-  pressH: [A('Flat Barbell Bench',175),A('Flat DB Press',70),A('Incline DB Press',60),A('Machine Chest Press',140),A('Weighted Dip','+25'),A('Push-up','BW')],
-  pressV: [A('Seated DB Shoulder Press',55),A('Machine Shoulder Press',100),A('Arnold Press',45),A('Push Press',115),A('Landmine Press',70),A('Single-Arm KB Press',40)],
+  pressH: [A('Flat Barbell Bench',175),A('Flat DB Press',70),A('Incline DB Press',60),A('Machine Chest Press',140),A('Weighted Dip','+25'),A('Push-up','BW'),A('Smith Machine Bench',155),A('Floor Press',155),A('Svend Press',25)],
+  pressV: [A('Seated DB Shoulder Press',55),A('Machine Shoulder Press',100),A('Arnold Press',45),A('Push Press',115),A('Landmine Press',70),A('Single-Arm KB Press',40),A('Z-Press',75),A('Pike Push-up','BW')],
   chestIso: [A('Pec-Deck Machine',100),A('Incline Cable Fly',25),A('Dumbbell Fly',30),A('Low-to-High Cable Fly',20)],
   latRaise: [A('DB Lateral Raise',20),A('Machine Lateral Raise',60),A('Cable Y-Raise',15),A('Leaning Cable Lateral',15)],
   tricepsIso: [A('Overhead Cable Ext',60),A('Skull Crushers',60),A('Triceps Dip Machine',120),A('DB Kickback',20),A('Close-Grip Bench',135)],
-  core: [A('Cable Crunch',90),A('Hanging Knee Raise','BW'),A('Ab-Wheel Rollout','BW'),A('Plank','60s'),A('Weighted Decline Sit-up','+25'),A('KB Turkish Get-up',35),A('KB Farmer Carry','70/hand')],
-  squat: [A('Front Squat',185),A('Hack Squat',180),A('Leg Press',360),A('Bulgarian Split Squat',40),A('Pendulum Squat',160),A('Goblet Squat',70)],
+  core: [A('Cable Crunch',90),A('Hanging Knee Raise','BW'),A('Ab-Wheel Rollout','BW'),A('Plank','60s'),A('Weighted Decline Sit-up','+25'),A('KB Turkish Get-up',35),A('KB Farmer Carry','70/hand'),A('Weighted Plank','+25'),A('Mountain Climber','BW'),A('Pallof Press',40),A('Dead Bug','BW')],
+  squat: [A('Front Squat',185),A('Hack Squat',180),A('Leg Press',360),A('Bulgarian Split Squat',40),A('Pendulum Squat',160),A('Goblet Squat',70),A('Belt Squat',200),A('Safety-Bar Squat',185),A('Smith Machine Squat',185)],
   hinge: [A('Romanian Deadlift',185),A('Trap-Bar Deadlift',275),A('Conventional Deadlift',255),A('Good Morning',95),A('Cable Pull-Through',90),A('Back Extension','BW'),A('Kettlebell Swing',53),A('KB Romanian Deadlift','53/hand')],
   lunge: [A('Walking Lunge',40),A('Reverse Lunge',40),A('Bulgarian Split Squat',40),A('Step-Up',35),A('Split Squat',45),A('KB Goblet Reverse Lunge',40)],
   hamIso: [A('Lying Leg Curl',90),A('Seated Leg Curl',100),A('Nordic Curl','BW'),A('Glute-Ham Raise','BW')],
@@ -89,9 +89,10 @@ const ALTS = {
   rearDelt: [A('Face Pull',40),A('Rear Delt Fly',20),A('Reverse Pec-Deck',90),A('Cable Rear Delt',15)],
   bicepIso: [A('Incline DB Curl',30),A('EZ-Bar Curl',60),A('Hammer Curl',35),A('Cable Curl',70),A('Preacher Curl',55),A('Spider Curl',30)],
   condition: [A('Outdoor Run','steady'),A('Treadmill Run','steady'),A('Pool Swim','easy'),A('Rowing Machine','moderate'),A('Assault Bike','hard'),A('Stair Climber','steady'),A('Incline Treadmill Walk','brisk'),A('Elliptical','steady'),A('Jump Rope','intervals'),A('KB Swing EMOM','10 min')],
-  plyo: [A('Box Jump','BW'),A('Trap-Bar Jump',155),A('Broad Jump','BW'),A('Med-Ball Slam',20),A('Kettlebell Swing',55),A('Depth Jump','BW')],
-  glute: [A('Hip Thrust',185),A('Glute Bridge',135),A('Cable Kickback',30),A('Back Extension','BW'),A('Bulgarian Split Squat',40)],
-  mobility: [A('Mobility Flow','10 min'),A('Yoga Flow','15 min'),A('Foam Rolling','10 min'),A('Dynamic Stretch','8 min'),A('Cat-Cow + Hips','8 min')],
+  plyo: [A('Box Jump','BW'),A('Trap-Bar Jump',155),A('Broad Jump','BW'),A('Med-Ball Slam',20),A('Kettlebell Swing',55),A('Depth Jump','BW'),A('Burpee','BW'),A('Jump Squat','BW'),A('Skater Bound','BW')],
+  glute: [A('Hip Thrust',185),A('Glute Bridge',135),A('Cable Kickback',30),A('Back Extension','BW'),A('Bulgarian Split Squat',40),A('Frog Pump',95),A('Reverse Hyper',90),A('Single-Leg Hip Thrust','BW')],
+  mobility: [A('Mobility Flow','10 min'),A('Yoga Flow','15 min'),A('Foam Rolling','10 min'),A('Dynamic Stretch','8 min'),A('Cat-Cow + Hips','8 min'),A('Couch Stretch','6 min'),A('90/90 Hip Switch','6 min')],
+  traps: [A('Barbell Shrug',225),A('DB Shrug',80),A('Trap-Bar Shrug',275),A('Cable Shrug',150),A('Farmer Hold','70/hand'),A('Power Shrug',185)],
 };
 // Full option list for a slot: the original first, then its pool (deduped by name)
 function optionsFor(e){
@@ -160,17 +161,99 @@ SESSIONS.mobility = { title:'Mobility & Recovery', tag:'mobility', outdoor:false
   ex('Breathing',1,'5 min','box breathing','-','mobility'),
 ]};
 
+SESSIONS.chestback = { title:'Chest & Back — Antagonist Supersets', tag:'chestback', outdoor:false, playlist:PL('Beast Mode'), ex:[
+  ex('Flat Barbell Bench',4,8,rm('bench',8),8,'pressH'),
+  ex('Weighted Pull-up',4,8,'+25',8,'pullV'),
+  ex('Incline DB Press',3,10,60,9,'pressH'),
+  ex('Chest-Supported Row',3,10,90,9,'rowH'),
+  ex('Cable Fly',3,15,25,9,'chestIso'),
+  ex('Lat Pulldown',3,12,120,9,'pullV'),
+  ex('Hanging Leg Raise',3,12,'BW',8,'core'),
+]};
+SESSIONS.backbis = { title:'Back & Biceps', tag:'backbis', outdoor:false, playlist:PL('Gym Flow'), ex:[
+  ex('Weighted Pull-up',4,6,'+35',8,'pullV'),
+  ex('Barbell Row',4,8,rm('row',8),8,'rowH'),
+  ex('Lat Pulldown',3,12,120,9,'pullV'),
+  ex('Seated Cable Row',3,12,130,9,'rowH'),
+  ex('Face Pull',3,15,40,9,'rearDelt'),
+  ex('EZ-Bar Curl',4,12,60,9,'bicepIso'),
+  ex('Incline DB Curl',3,12,30,9,'bicepIso'),
+]};
+SESSIONS.chesttri = { title:'Chest & Triceps', tag:'chesttri', outdoor:false, playlist:PL('Pumping Iron'), ex:[
+  ex('Flat Barbell Bench',4,8,rm('bench',8),8,'pressH'),
+  ex('Incline DB Press',4,10,60,9,'pressH'),
+  ex('Cable Fly',3,15,25,9,'chestIso'),
+  ex('Weighted Dip',3,10,'+25',8,'pressH'),
+  ex('Rope Pushdown',4,15,50,9,'tricepsIso'),
+  ex('Overhead Triceps Ext',3,12,70,9,'tricepsIso'),
+]};
+SESSIONS.shoulders = { title:'Shoulders & Traps', tag:'shoulders', outdoor:false, playlist:PL('Pumping Iron'), ex:[
+  ex('Overhead Press',4,6,rm('ohp',6),8,'pressV'),
+  ex('Seated DB Shoulder Press',3,10,55,9,'pressV'),
+  ex('Cable Lateral Raise',4,15,20,9,'latRaise'),
+  ex('Rear Delt Fly',3,15,20,9,'rearDelt'),
+  ex('Barbell Shrug',4,12,225,9,'traps'),
+  ex('Face Pull',3,15,40,9,'rearDelt'),
+]};
+SESSIONS.posterior = { title:'Glutes & Hamstrings', tag:'posterior', outdoor:false, playlist:PL('Power Workout'), ex:[
+  ex('Romanian Deadlift',4,8,205,8,'hinge'),
+  ex('Hip Thrust',4,10,225,8,'glute'),
+  ex('Bulgarian Split Squat',3,10,40,8,'lunge'),
+  ex('Leg Curl',3,15,90,9,'hamIso'),
+  ex('Back Extension',3,15,'BW',8,'glute'),
+  ex('Standing Calf Raise',4,15,180,9,'calf'),
+]};
+SESSIONS.dumbbell = { title:'Dumbbell Only', tag:'dumbbell', outdoor:false, playlist:PL('Workout'), ex:[
+  ex('DB Goblet Squat',4,12,70,8,'squat'),
+  ex('Flat DB Press',4,10,70,8,'pressH'),
+  ex('One-Arm DB Row',4,'10/side',75,8,'rowH'),
+  ex('Seated DB Shoulder Press',3,10,55,8,'pressV'),
+  ex('DB Romanian Deadlift',3,12,60,8,'hinge'),
+  ex('DB Lateral Raise',3,15,20,9,'latRaise'),
+  ex('Hammer Curl',3,12,35,9,'bicepIso'),
+]};
+SESSIONS.hiit = { title:'HIIT / Metcon', tag:'hiit', outdoor:false, playlist:PL('HIIT Workout'), ex:[
+  ex('Kettlebell Swing',5,20,53,8,'hinge'),
+  ex('Burpee',5,12,'BW',8,'plyo'),
+  ex('Goblet Squat',5,15,53,8,'squat'),
+  ex('Mountain Climber',5,'40s','BW',8,'core'),
+  ex('Assault Bike Sprint',1,'6 rounds','20s all-out / 40s easy','-','condition'),
+]};
+SESSIONS.powerlifting = { title:'Powerlifting — Squat · Bench · Dead', tag:'powerlifting', outdoor:false, playlist:PL('Powerlifting'), ex:[
+  ex('Back Squat',5,3,rm('squat',6),8,'squat'),
+  ex('Bench Press',5,3,rm('bench',6),8,'pressH'),
+  ex('Deadlift',3,3,255,8,'hinge'),
+  ex('Barbell Row',3,8,rm('row',8),8,'rowH'),
+  ex('Weighted Plank',3,'45s','+25','-','core'),
+]};
+SESSIONS.sprints = { title:'Sprint & Track Intervals', tag:'sprints', outdoor:true, playlist:PL('Running Workout'), ex:[
+  ex('Dynamic Warm-up',1,'8 min','easy','-','mobility'),
+  ex('Strides',4,'60m','build to ~90%','-','condition'),
+  ex('Sprint Intervals',1,'8×100m','hard / walk back','-','condition'),
+  ex('Tempo Finish',1,'8 min','steady ~80%','-','condition'),
+  ex('Cool-down Walk',1,'5 min','easy','-','condition'),
+]};
+
 // What shows in the "Change today's workout" picker
 const SESSION_PICKER = [
   {key:'push', icon:'dumbbell', label:'Upper Push'},
   {key:'pull', icon:'pull', label:'Upper Pull'},
   {key:'legs', icon:'legs', label:'Lower / Legs'},
   {key:'pump', icon:'zap', label:'Arms & Delts'},
+  {key:'shoulders', icon:'zap', label:'Shoulders & Traps'},
+  {key:'chestback', icon:'dumbbell', label:'Chest & Back'},
+  {key:'backbis', icon:'pull', label:'Back & Biceps'},
+  {key:'chesttri', icon:'dumbbell', label:'Chest & Triceps'},
+  {key:'posterior', icon:'legs', label:'Glutes & Hams'},
   {key:'power', icon:'activity', label:'Athletic / Power'},
+  {key:'powerlifting', icon:'trophy', label:'Powerlifting'},
   {key:'kettlebell', icon:'kettlebell', label:'Kettlebell'},
+  {key:'dumbbell', icon:'dumbbell', label:'Dumbbell Only'},
   {key:'fullbody', icon:'person', label:'Full Body'},
+  {key:'hiit', icon:'flame', label:'HIIT / Metcon'},
   {key:'conditioning', icon:'mountain', label:'Long Conditioning'},
   {key:'cardio', icon:'heart', label:'Cardio Session'},
+  {key:'sprints', icon:'activity', label:'Sprint & Track'},
   {key:'core', icon:'hexagon', label:'Core & Abs'},
   {key:'bodyweight', icon:'plane', label:'Bodyweight / Travel'},
   {key:'mobility', icon:'wind', label:'Mobility & Recovery'},
