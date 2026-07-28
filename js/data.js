@@ -73,13 +73,13 @@ const SPLIT = {
 // Swap pools — "mystery box" of similar movements. {name, load}; sets/reps/rpe inherit from the slot.
 const A = (name, load) => ({ name, load: String(load) });
 const ALTS = {
-  pressH: [A('Flat Barbell Bench',175),A('Flat DB Press',70),A('Incline DB Press',60),A('Machine Chest Press',140),A('Weighted Dip','+25'),A('Push-up','BW')],
-  pressV: [A('Seated DB Shoulder Press',55),A('Machine Shoulder Press',100),A('Arnold Press',45),A('Push Press',115),A('Landmine Press',70),A('Single-Arm KB Press',40)],
+  pressH: [A('Flat Barbell Bench',175),A('Flat DB Press',70),A('Incline DB Press',60),A('Machine Chest Press',140),A('Weighted Dip','+25'),A('Push-up','BW'),A('Smith Machine Bench',155),A('Floor Press',155),A('Svend Press',25)],
+  pressV: [A('Seated DB Shoulder Press',55),A('Machine Shoulder Press',100),A('Arnold Press',45),A('Push Press',115),A('Landmine Press',70),A('Single-Arm KB Press',40),A('Z-Press',75),A('Pike Push-up','BW')],
   chestIso: [A('Pec-Deck Machine',100),A('Incline Cable Fly',25),A('Dumbbell Fly',30),A('Low-to-High Cable Fly',20)],
   latRaise: [A('DB Lateral Raise',20),A('Machine Lateral Raise',60),A('Cable Y-Raise',15),A('Leaning Cable Lateral',15)],
   tricepsIso: [A('Overhead Cable Ext',60),A('Skull Crushers',60),A('Triceps Dip Machine',120),A('DB Kickback',20),A('Close-Grip Bench',135)],
-  core: [A('Cable Crunch',90),A('Hanging Knee Raise','BW'),A('Ab-Wheel Rollout','BW'),A('Plank','60s'),A('Weighted Decline Sit-up','+25'),A('KB Turkish Get-up',35),A('KB Farmer Carry','70/hand')],
-  squat: [A('Front Squat',185),A('Hack Squat',180),A('Leg Press',360),A('Bulgarian Split Squat',40),A('Pendulum Squat',160),A('Goblet Squat',70)],
+  core: [A('Cable Crunch',90),A('Hanging Knee Raise','BW'),A('Ab-Wheel Rollout','BW'),A('Plank','60s'),A('Weighted Decline Sit-up','+25'),A('KB Turkish Get-up',35),A('KB Farmer Carry','70/hand'),A('Weighted Plank','+25'),A('Mountain Climber','BW'),A('Pallof Press',40),A('Dead Bug','BW')],
+  squat: [A('Front Squat',185),A('Hack Squat',180),A('Leg Press',360),A('Bulgarian Split Squat',40),A('Pendulum Squat',160),A('Goblet Squat',70),A('Belt Squat',200),A('Safety-Bar Squat',185),A('Smith Machine Squat',185)],
   hinge: [A('Romanian Deadlift',185),A('Trap-Bar Deadlift',275),A('Conventional Deadlift',255),A('Good Morning',95),A('Cable Pull-Through',90),A('Back Extension','BW'),A('Kettlebell Swing',53),A('KB Romanian Deadlift','53/hand')],
   lunge: [A('Walking Lunge',40),A('Reverse Lunge',40),A('Bulgarian Split Squat',40),A('Step-Up',35),A('Split Squat',45),A('KB Goblet Reverse Lunge',40)],
   hamIso: [A('Lying Leg Curl',90),A('Seated Leg Curl',100),A('Nordic Curl','BW'),A('Glute-Ham Raise','BW')],
@@ -89,9 +89,10 @@ const ALTS = {
   rearDelt: [A('Face Pull',40),A('Rear Delt Fly',20),A('Reverse Pec-Deck',90),A('Cable Rear Delt',15)],
   bicepIso: [A('Incline DB Curl',30),A('EZ-Bar Curl',60),A('Hammer Curl',35),A('Cable Curl',70),A('Preacher Curl',55),A('Spider Curl',30)],
   condition: [A('Outdoor Run','steady'),A('Treadmill Run','steady'),A('Pool Swim','easy'),A('Rowing Machine','moderate'),A('Assault Bike','hard'),A('Stair Climber','steady'),A('Incline Treadmill Walk','brisk'),A('Elliptical','steady'),A('Jump Rope','intervals'),A('KB Swing EMOM','10 min')],
-  plyo: [A('Box Jump','BW'),A('Trap-Bar Jump',155),A('Broad Jump','BW'),A('Med-Ball Slam',20),A('Kettlebell Swing',55),A('Depth Jump','BW')],
-  glute: [A('Hip Thrust',185),A('Glute Bridge',135),A('Cable Kickback',30),A('Back Extension','BW'),A('Bulgarian Split Squat',40)],
-  mobility: [A('Mobility Flow','10 min'),A('Yoga Flow','15 min'),A('Foam Rolling','10 min'),A('Dynamic Stretch','8 min'),A('Cat-Cow + Hips','8 min')],
+  plyo: [A('Box Jump','BW'),A('Trap-Bar Jump',155),A('Broad Jump','BW'),A('Med-Ball Slam',20),A('Kettlebell Swing',55),A('Depth Jump','BW'),A('Burpee','BW'),A('Jump Squat','BW'),A('Skater Bound','BW')],
+  glute: [A('Hip Thrust',185),A('Glute Bridge',135),A('Cable Kickback',30),A('Back Extension','BW'),A('Bulgarian Split Squat',40),A('Frog Pump',95),A('Reverse Hyper',90),A('Single-Leg Hip Thrust','BW')],
+  mobility: [A('Mobility Flow','10 min'),A('Yoga Flow','15 min'),A('Foam Rolling','10 min'),A('Dynamic Stretch','8 min'),A('Cat-Cow + Hips','8 min'),A('Couch Stretch','6 min'),A('90/90 Hip Switch','6 min')],
+  traps: [A('Barbell Shrug',225),A('DB Shrug',80),A('Trap-Bar Shrug',275),A('Cable Shrug',150),A('Farmer Hold','70/hand'),A('Power Shrug',185)],
 };
 // Full option list for a slot: the original first, then its pool (deduped by name)
 function optionsFor(e){
@@ -160,17 +161,99 @@ SESSIONS.mobility = { title:'Mobility & Recovery', tag:'mobility', outdoor:false
   ex('Breathing',1,'5 min','box breathing','-','mobility'),
 ]};
 
+SESSIONS.chestback = { title:'Chest & Back — Antagonist Supersets', tag:'chestback', outdoor:false, playlist:PL('Beast Mode'), ex:[
+  ex('Flat Barbell Bench',4,8,rm('bench',8),8,'pressH'),
+  ex('Weighted Pull-up',4,8,'+25',8,'pullV'),
+  ex('Incline DB Press',3,10,60,9,'pressH'),
+  ex('Chest-Supported Row',3,10,90,9,'rowH'),
+  ex('Cable Fly',3,15,25,9,'chestIso'),
+  ex('Lat Pulldown',3,12,120,9,'pullV'),
+  ex('Hanging Leg Raise',3,12,'BW',8,'core'),
+]};
+SESSIONS.backbis = { title:'Back & Biceps', tag:'backbis', outdoor:false, playlist:PL('Gym Flow'), ex:[
+  ex('Weighted Pull-up',4,6,'+35',8,'pullV'),
+  ex('Barbell Row',4,8,rm('row',8),8,'rowH'),
+  ex('Lat Pulldown',3,12,120,9,'pullV'),
+  ex('Seated Cable Row',3,12,130,9,'rowH'),
+  ex('Face Pull',3,15,40,9,'rearDelt'),
+  ex('EZ-Bar Curl',4,12,60,9,'bicepIso'),
+  ex('Incline DB Curl',3,12,30,9,'bicepIso'),
+]};
+SESSIONS.chesttri = { title:'Chest & Triceps', tag:'chesttri', outdoor:false, playlist:PL('Pumping Iron'), ex:[
+  ex('Flat Barbell Bench',4,8,rm('bench',8),8,'pressH'),
+  ex('Incline DB Press',4,10,60,9,'pressH'),
+  ex('Cable Fly',3,15,25,9,'chestIso'),
+  ex('Weighted Dip',3,10,'+25',8,'pressH'),
+  ex('Rope Pushdown',4,15,50,9,'tricepsIso'),
+  ex('Overhead Triceps Ext',3,12,70,9,'tricepsIso'),
+]};
+SESSIONS.shoulders = { title:'Shoulders & Traps', tag:'shoulders', outdoor:false, playlist:PL('Pumping Iron'), ex:[
+  ex('Overhead Press',4,6,rm('ohp',6),8,'pressV'),
+  ex('Seated DB Shoulder Press',3,10,55,9,'pressV'),
+  ex('Cable Lateral Raise',4,15,20,9,'latRaise'),
+  ex('Rear Delt Fly',3,15,20,9,'rearDelt'),
+  ex('Barbell Shrug',4,12,225,9,'traps'),
+  ex('Face Pull',3,15,40,9,'rearDelt'),
+]};
+SESSIONS.posterior = { title:'Glutes & Hamstrings', tag:'posterior', outdoor:false, playlist:PL('Power Workout'), ex:[
+  ex('Romanian Deadlift',4,8,205,8,'hinge'),
+  ex('Hip Thrust',4,10,225,8,'glute'),
+  ex('Bulgarian Split Squat',3,10,40,8,'lunge'),
+  ex('Leg Curl',3,15,90,9,'hamIso'),
+  ex('Back Extension',3,15,'BW',8,'glute'),
+  ex('Standing Calf Raise',4,15,180,9,'calf'),
+]};
+SESSIONS.dumbbell = { title:'Dumbbell Only', tag:'dumbbell', outdoor:false, playlist:PL('Workout'), ex:[
+  ex('DB Goblet Squat',4,12,70,8,'squat'),
+  ex('Flat DB Press',4,10,70,8,'pressH'),
+  ex('One-Arm DB Row',4,'10/side',75,8,'rowH'),
+  ex('Seated DB Shoulder Press',3,10,55,8,'pressV'),
+  ex('DB Romanian Deadlift',3,12,60,8,'hinge'),
+  ex('DB Lateral Raise',3,15,20,9,'latRaise'),
+  ex('Hammer Curl',3,12,35,9,'bicepIso'),
+]};
+SESSIONS.hiit = { title:'HIIT / Metcon', tag:'hiit', outdoor:false, playlist:PL('HIIT Workout'), ex:[
+  ex('Kettlebell Swing',5,20,53,8,'hinge'),
+  ex('Burpee',5,12,'BW',8,'plyo'),
+  ex('Goblet Squat',5,15,53,8,'squat'),
+  ex('Mountain Climber',5,'40s','BW',8,'core'),
+  ex('Assault Bike Sprint',1,'6 rounds','20s all-out / 40s easy','-','condition'),
+]};
+SESSIONS.powerlifting = { title:'Powerlifting — Squat · Bench · Dead', tag:'powerlifting', outdoor:false, playlist:PL('Powerlifting'), ex:[
+  ex('Back Squat',5,3,rm('squat',6),8,'squat'),
+  ex('Bench Press',5,3,rm('bench',6),8,'pressH'),
+  ex('Deadlift',3,3,255,8,'hinge'),
+  ex('Barbell Row',3,8,rm('row',8),8,'rowH'),
+  ex('Weighted Plank',3,'45s','+25','-','core'),
+]};
+SESSIONS.sprints = { title:'Sprint & Track Intervals', tag:'sprints', outdoor:true, playlist:PL('Running Workout'), ex:[
+  ex('Dynamic Warm-up',1,'8 min','easy','-','mobility'),
+  ex('Strides',4,'60m','build to ~90%','-','condition'),
+  ex('Sprint Intervals',1,'8×100m','hard / walk back','-','condition'),
+  ex('Tempo Finish',1,'8 min','steady ~80%','-','condition'),
+  ex('Cool-down Walk',1,'5 min','easy','-','condition'),
+]};
+
 // What shows in the "Change today's workout" picker
 const SESSION_PICKER = [
   {key:'push', icon:'dumbbell', label:'Upper Push'},
   {key:'pull', icon:'pull', label:'Upper Pull'},
   {key:'legs', icon:'legs', label:'Lower / Legs'},
   {key:'pump', icon:'zap', label:'Arms & Delts'},
+  {key:'shoulders', icon:'zap', label:'Shoulders & Traps'},
+  {key:'chestback', icon:'dumbbell', label:'Chest & Back'},
+  {key:'backbis', icon:'pull', label:'Back & Biceps'},
+  {key:'chesttri', icon:'dumbbell', label:'Chest & Triceps'},
+  {key:'posterior', icon:'legs', label:'Glutes & Hams'},
   {key:'power', icon:'activity', label:'Athletic / Power'},
+  {key:'powerlifting', icon:'trophy', label:'Powerlifting'},
   {key:'kettlebell', icon:'kettlebell', label:'Kettlebell'},
+  {key:'dumbbell', icon:'dumbbell', label:'Dumbbell Only'},
   {key:'fullbody', icon:'person', label:'Full Body'},
+  {key:'hiit', icon:'flame', label:'HIIT / Metcon'},
   {key:'conditioning', icon:'mountain', label:'Long Conditioning'},
   {key:'cardio', icon:'heart', label:'Cardio Session'},
+  {key:'sprints', icon:'activity', label:'Sprint & Track'},
   {key:'core', icon:'hexagon', label:'Core & Abs'},
   {key:'bodyweight', icon:'plane', label:'Bodyweight / Travel'},
   {key:'mobility', icon:'wind', label:'Mobility & Recovery'},
@@ -268,21 +351,107 @@ const OPENERS = [
   { verse:'"The last three or four reps is what makes the muscle grow. This area of pain divides a champion from someone who is not."', ref:'Arnold Schwarzenegger',
     why:'The first eight reps are the entry fee — growth lives only in the ones you don’t want to do. It’s true past the gym too: the last hour of study, the follow-up call, the edit after “good enough.” Everything worth having sits on the far side of “I’d rather stop.”',
     song:'Welcome to the Jungle', artist:'Guns N’ Roses' },
+  { verse:'"Get busy living, or get busy dying."', ref:'The Shawshank Redemption',
+    why:'Andy says it after two decades in a cell — his way of insisting there’s no neutral gear. Every day you’re either moving toward the life you want or drifting from it, and the morning is where you pick. Choose living, then do one thing that proves it.',
+    song:'Feeling Good', artist:'Nina Simone' },
+  { verse:'"It ain’t about how hard you hit. It’s about how hard you can get hit and keep moving forward."', ref:'Rocky Balboa',
+    why:'Rocky’s whole philosophy in one line — winning was never about being untouchable, it’s about absorbing the blow and taking the next step anyway. The setback, the bad rep, the rough week will land. What counts is that you keep walking through it.',
+    song:'Gonna Fly Now', artist:'Bill Conti' },
+  { verse:'"Why do we fall, sir? So that we can learn to pick ourselves up."', ref:'Batman Begins',
+    why:'Alfred says it to a Bruce Wayne who’s ready to quit — the falling isn’t the failure, it’s the lesson. The whole value of a missed lift or a hard day is in the getting-back-up. Fall today, then practice the rise.',
+    song:'It’s My Life', artist:'Bon Jovi' },
+  { verse:'"Do. Or do not. There is no try."', ref:'Yoda, The Empire Strikes Back',
+    why:'Yoda’s point is that “trying” is often a pre-built excuse — a soft exit you reach for before you’ve fully committed. Decide you’re doing the session, the hard thing, the reps, and the word “try” disappears. Commitment changes the whole posture.',
+    song:'Star Wars (Main Title)', artist:'John Williams' },
+  { verse:'"What we do in life echoes in eternity."', ref:'Maximus, Gladiator',
+    why:'Maximus rallies his men by reminding them the moment is bigger than the moment. The unseen work — today’s effort, today’s standard — doesn’t vanish; it compounds into who you become. Train like it echoes, because it does.',
+    song:'Now We Are Free', artist:'Hans Zimmer & Lisa Gerrard' },
+  { verse:'"Every man dies. Not every man really lives."', ref:'William Wallace, Braveheart',
+    why:'Wallace’s challenge is that mere survival isn’t the goal — a fully-spent life is. Playing it safe and playing it small both end in the same place. So take the harder set, the bolder swing, the real effort; that’s what “really lives” looks like.',
+    song:'Warriors', artist:'Imagine Dragons' },
+  { verse:'"I must not fear. Fear is the mind-killer."', ref:'Frank Herbert, Dune',
+    why:'The litany treats fear as something to face and let pass through you, not obey. Fear will show up before the heavy set, the leap, the hard conversation — that’s normal. Name it, let it move through, and act while it’s still leaving.',
+    song:'Enter Sandman', artist:'Metallica' },
+  { verse:'"Discipline equals freedom."', ref:'Jocko Willink',
+    why:'The SEAL commander’s paradox: the more you lock down the small daily disciplines, the freer you become. The early alarm, the planned meal, the done workout buy you options later that a chaotic day never can. Constraint now is what buys freedom then.',
+    song:'Believer', artist:'Imagine Dragons' },
+  { verse:'"Success is not final, failure is not fatal: it is the courage to continue that counts."', ref:'Winston Churchill',
+    why:'Churchill led through years where every win could be undone and every loss survived — so he anchored on the one constant: showing up again. Don’t over-read today’s result in either direction; the thread that matters is that you keep going. Continue is the whole game.',
+    song:'The Show Must Go On', artist:'Queen' },
+  { verse:'"If you’re going through hell, keep going."', ref:'Winston Churchill',
+    why:'The worst place to stop is the middle of the fire — pausing there just lets it burn longer. If today is the hard part of a hard stretch, the move is forward, not frozen. Momentum is the exit.',
+    song:'Through the Fire and Flames', artist:'DragonForce' },
+  { verse:'"In the midst of chaos, there is also opportunity."', ref:'Sun Tzu',
+    why:'The ancient strategist saw that disorder isn’t only a threat — it’s where the opening hides. A disrupted plan, a missed session, a rough week can become the moment you adapt and get sharper. Look for the door the chaos just opened.',
+    song:'Uprising', artist:'Muse' },
+  { verse:'"The harder the conflict, the greater the triumph."', ref:'George Washington',
+    why:'Washington lost more battles than he won and still understood the math — easy victories mean little, hard-won ones define you. The difficulty in front of you isn’t a reason to shrink; it’s the size of the reward. Welcome the resistance.',
+    song:'We Are the Champions', artist:'Queen' },
+  { verse:'"The only easy day was yesterday."', ref:'U.S. Navy SEALs',
+    why:'The SEAL motto is a warning against coasting on what you already survived — today asks for its own effort. Yesterday’s win doesn’t log today’s reps. Show up ready to earn it again.',
+    song:'Feel Invincible', artist:'Skillet' },
+  { verse:'"I’ve failed over and over and over again in my life. And that is why I succeed."', ref:'Michael Jordan',
+    why:'The greatest scorer in the game led with his misses — not to be humble, but because the failures were the raw material of the success. Every airball and lost game was a rep in learning. Miss, adjust, take the next shot.',
+    song:'Sirius', artist:'The Alan Parsons Project' },
+  { verse:'"You miss 100% of the shots you don’t take."', ref:'Wayne Gretzky',
+    why:'The Great One’s reminder that the guaranteed failure is the attempt you skip. The unsent message, the untried weight, the unasked question all resolve the same way — nothing. Take the shot; a miss at least teaches.',
+    song:'Shoot to Thrill', artist:'AC/DC' },
+  { verse:'"Everybody has a plan until they get punched in the mouth."', ref:'Mike Tyson',
+    why:'Tyson’s blunt truth about reality versus theory — the perfect plan meets the first hard hit and you find out who you actually are. The goal isn’t a flawless plan; it’s the ability to adjust once it breaks. Build the habit of responding, not just planning.',
+    song:'Can’t Be Touched', artist:'Roy Jones Jr.' },
+  { verse:'"It’s hard to beat a person who never gives up."', ref:'Babe Ruth',
+    why:'The home-run king also led the league in strikeouts — and it never stopped him from stepping back in. Persistence is an edge almost no one can out-work. Just keep coming back and you become the hard person to beat.',
+    song:'Centuries', artist:'Fall Out Boy' },
+  { verse:'"It always seems impossible until it’s done."', ref:'Nelson Mandela',
+    why:'Mandela spent 27 years in prison and then led a nation — from inside, freedom looked impossible; from the far side, inevitable. The gap between “can’t” and “done” is just the work nobody sees yet. Start the impossible thing; that’s how it becomes done.',
+    song:'Redemption Song', artist:'Bob Marley' },
+  { verse:'"A champion is defined not by their wins but by how they can recover when they fall."', ref:'Serena Williams',
+    why:'The most dominant player of her era measured herself by the comebacks, not the trophies. Anyone looks strong when they’re ahead; the character shows in the response to being down. Lose a set today and answer it — that’s the championship trait.',
+    song:'Fight Song', artist:'Rachel Platten' },
+  { verse:'"Whether you think you can, or you think you can’t — you’re right."', ref:'Henry Ford',
+    why:'Ford’s point is that belief quietly sets the ceiling before you ever start. Decide it’s impossible and you’ll stop looking for the way; decide it’s possible and you’ll keep hunting. Pick the belief that keeps you moving.',
+    song:'Unstoppable', artist:'Sia' },
+  { verse:'"He who has a why to live can bear almost any how."', ref:'Friedrich Nietzsche',
+    why:'Nietzsche’s insight is that a strong enough reason makes almost any difficulty survivable. When the how gets brutal — the grind, the pain, the long season — the fix is usually to reconnect with the why. Anchor the reason and the hard part gets carryable.',
+    song:'My Way', artist:'Frank Sinatra' },
+  { verse:'"Whatever you are, be a good one."', ref:'Abraham Lincoln',
+    why:'Lincoln’s standard cuts across every role — the title matters less than the quality you bring to it. Whether it’s a workout, a shift, or a small task, do it fully. Excellence is available in whatever’s in front of you.',
+    song:'A Change Is Gonna Come', artist:'Sam Cooke' },
+  { verse:'"The way to get started is to quit talking and begin doing."', ref:'Walt Disney',
+    why:'Disney built an empire on the same move — stop planning it perfectly and take the first real action. Talk and prep can quietly become procrastination in a nicer outfit. The clock starts when you start.',
+    song:'Get Up Offa That Thing', artist:'James Brown' },
+  { verse:'"We are what we repeatedly do. Excellence, then, is not an act, but a habit."', ref:'Will Durant, on Aristotle',
+    why:'The line distills Aristotle: greatness isn’t a single heroic moment, it’s the boring thing done again and again. One good session doesn’t make you fit; the hundredth does. Aim at the habit and the excellence takes care of itself.',
+    song:'Harder, Better, Faster, Stronger', artist:'Daft Punk' },
+  { verse:'"The cave you fear to enter holds the treasure you seek."', ref:'Joseph Campbell',
+    why:'Campbell studied every hero myth and found the same shape — the thing you’re avoiding is exactly where the growth is buried. The lift you dread, the conversation you’re dodging, the weakness you won’t train: that’s the cave. Walk in on purpose.',
+    song:'The Phoenix', artist:'Fall Out Boy' },
+  { verse:'"It ain’t over till it’s over."', ref:'Yogi Berra',
+    why:'Berra’s famous line is a refusal to concede early — games, sets, and seasons turn late all the time. Down a few reps or behind on the day isn’t the final score. Keep playing; the ending isn’t written yet.',
+    song:'Don’t Stop Believin’', artist:'Journey' },
+  { verse:'"I fear not the man who has practiced 10,000 kicks once, but the man who has practiced one kick 10,000 times."', ref:'Bruce Lee',
+    why:'Lee’s respect went to depth, not variety — mastery comes from the same fundamental repeated past boredom. Chasing novelty feels productive; grooving one movement thousands of times is what actually builds skill. Pick the basics and repeat them relentlessly.',
+    song:'Ten Thousand Fists', artist:'Disturbed' },
+  { verse:'"It does not matter how slowly you go as long as you do not stop."', ref:'Confucius',
+    why:'Confucius removes speed from the equation and leaves the only thing that matters — not stopping. A slow rep, a light day, a small step all still count as forward. Protect the streak over the pace.',
+    song:'Ain’t No Stoppin’ Us Now', artist:'McFadden & Whitehead' },
 ];
 const spotifySearch = (o) => 'https://open.spotify.com/search/' + encodeURIComponent(o.song + ' ' + o.artist);
 function dayOfYear(d){ const s=new Date(d.getFullYear(),0,0); return Math.floor((d-s)/864e5); }
-// No-repeat rotation: today's pick is remembered (stable across re-renders), and the
-// last ~20 shown are excluded, so a quote can't come back for at least 20 days.
+// No-repeat rotation: today's pick is remembered (stable across re-renders), and
+// the most recent ~2/3 of the pool is excluded, so a quote can't come back for
+// roughly that many days (grows automatically as more quotes are added).
 function openerFor(d){
   const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   let hist=[]; try{ hist=JSON.parse(localStorage.getItem('mg_opener_hist')||'[]'); }catch{}
   const hit=hist.find(h=>h.date===k);
   if(hit && OPENERS[hit.idx]) return OPENERS[hit.idx];
-  const recent=new Set(hist.slice(-Math.min(OPENERS.length-1,20)).map(h=>h.idx));
+  const window=Math.min(OPENERS.length-1, Math.floor(OPENERS.length*2/3));
+  const recent=new Set(hist.slice(-window).map(h=>h.idx));
   let seed=0; for(let i=0;i<k.length;i++) seed=(seed*31+k.charCodeAt(i))>>>0;
   const fresh=OPENERS.map((_,i)=>i).filter(i=>!recent.has(i));
   const idx=fresh.length?fresh[seed%fresh.length]:seed%OPENERS.length;
-  hist.push({date:k, idx}); while(hist.length>60) hist.shift();
+  hist.push({date:k, idx}); while(hist.length>Math.max(120, OPENERS.length*2)) hist.shift();
   try{ localStorage.setItem('mg_opener_hist', JSON.stringify(hist)); }catch{}
   return OPENERS[idx];
 }
